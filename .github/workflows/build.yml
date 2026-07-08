@@ -1,0 +1,31 @@
+name: build-windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake --preset vs2022-x64
+
+      - name: Build
+        run: cmake --build --preset vs2022-x64-release --config Release
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: TWD-FMOD-Logger
+          path: |
+            build/Release/fmod_logger.dll
+            build/Release/injector.exe
+          if-no-files-found: error

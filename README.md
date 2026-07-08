@@ -42,3 +42,11 @@ Replace `WDC.exe` with the exact process name if needed.
 - No MinHook dependency.
 - Uses IAT patching only.
 - Built as a starting point for the Season 2 music investigation.
+
+
+## GitHub Actions
+
+Two workflows are included:
+
+- `build-windows`: builds the DLL and injector on push/PR and uploads them as artifacts.
+- `release-windows`: builds on tag pushes like `v1.0.0` and attaches a zip to the GitHub Release.

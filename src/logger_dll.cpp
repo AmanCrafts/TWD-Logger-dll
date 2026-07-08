@@ -1,5 +1,6 @@
 #include <windows.h>
 #include <winnt.h>
+#include <tlhelp32.h>
 
 #include <algorithm>
 #include <cstdarg>
